@@ -39,9 +39,10 @@ def local_target(url: str) -> Path | None:
 
 
 def check() -> None:
-    assert len(GUIDES) == 8
+    assert len(GUIDES) == 9
     pages = sorted(OUT.rglob("*.html"))
-    assert len(pages) == 29, f"expected 28 public pages plus 404, got {len(pages)}"
+    expected_pages = 12 + 2 * len(GUIDES)
+    assert len(pages) == expected_pages + 1, f"expected {expected_pages} public pages plus 404, got {len(pages)}"
     for file in pages:
         if file.name == "404.html":
             continue
@@ -57,6 +58,9 @@ def check() -> None:
         assert match, f"missing structured data: {file}"
         schema = json.loads(match.group(1))
         assert schema["url"] == url and schema["inLanguage"] == lang
+        assert schema["dateModified"] == "2026-11-27"
+        expected_published = "2026-11-27" if "beberapa-barang-satu-kotak/" in rel else "2026-10-10"
+        assert schema["datePublished"] == expected_published, file
         assert schema["@type"] != "Product", f"unsupported product claim: {file}"
         if "panduan/" in rel:
             assert schema["@type"] == "Article" and schema["headline"] == schema["name"]
@@ -66,12 +70,13 @@ def check() -> None:
         assert f"<link rel='canonical' href='{url}'>" in raw
         assert raw.count("hreflang=") == 3
         assert "<meta name='description'" in raw
+        assert "pagead2.googlesyndication.com" not in raw
+        assert "fundingchoicesmessages.google.com" not in raw
         if any(section in rel for section in ("privasi/", "tentang/", "metode/")):
-            assert "pagead2.googlesyndication.com" not in raw
             assert "vijeron-ads.js" not in raw
         else:
-            assert "ca-pub-6180580801533680" in raw
-            assert raw.index("gtag('consent','default'") < raw.index("gtag('config'")
+            assert "vijeron-ads.js" in raw
+        assert raw.index("gtag('consent','default'") < raw.index("gtag('config'")
         for tag, attrs in page.tags:
             if tag not in ("a", "link", "script"):
                 continue
@@ -82,10 +87,10 @@ def check() -> None:
     tree = ElementTree.parse(OUT / "sitemap.xml")
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls = [n.text for n in tree.findall("s:url/s:loc", ns)]
-    assert len(urls) == 28 and len(set(urls)) == 28
+    assert len(urls) == expected_pages and len(set(urls)) == expected_pages
     assert all(url.startswith(SITE + "/") for url in urls)
     assert (OUT / "robots.txt").read_text(encoding="utf-8").find("sitemap.xml") >= 0
-    print("PASS: 28 public pages, 8 bilingual packaging guides, local links, sitemap, metadata, tags")
+    print(f"PASS: {expected_pages} public pages, {len(GUIDES)} bilingual packaging guides, local links, sitemap, metadata, tags")
 
 
 if __name__ == "__main__":
