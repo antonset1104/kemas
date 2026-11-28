@@ -41,4 +41,27 @@ GUIDES = [
             "pitfall": "Do not treat a geometric fit or lack of movement in a gentle shake as a guarantee of safe delivery.",
         },
     },
+    {
+        "slug": "ukur-paket-tidak-beraturan", "sources": ["ups"], "published": "2026-11-28",
+        "id": {
+            "title": "Mengukur paket berbentuk tidak beraturan", "summary": "Gunakan titik terluar untuk mencatat panjang, lebar, dan tinggi paket yang sudah ditutup.",
+            "sections": [
+                ("Buat kotak pembatas imajiner", "Paket lunak atau bentuk tidak teratur tetap perlu tiga ukuran luar yang dapat diperiksa. Bayangkan kotak persegi panjang yang menyentuh titik terluar paket pada tiap arah. Petunjuk UPS menjelaskan pendekatan kotak pembatas ini. Catat apakah ukuran berubah ketika paket diletakkan pada sisi berbeda atau terkena tekanan."),
+                ("Ukur sesudah pengemasan final", "Tutup dan isi paket sebagaimana akan diserahkan. Ukur tiga sisi tegak lurus pada titik terluarnya, lalu catat satuan dan berat nyata paket lengkap. Jika ada pegangan, tonjolan, atau lipatan yang melewati badan utama, ukur batas luarnya juga. Jangan memakai ukuran barang yang belum dibungkus."),
+                ("Periksa ketentuan layanan", "Gunakan ukuran asli untuk rencana internal; aturan pembulatan dan penerimaan bentuk mengikuti jasa kirim yang dipilih. Jangan menyalin ketentuan satu negara atau layanan ke semua pengiriman. Jika bentuknya berubah-ubah, tanyakan cara pengukuran yang berlaku kepada penyedia sebelum membuat label."),
+            ],
+            "example": "Contoh ilustratif: kantong kosong tampak 30 × 20 × 8 cm, tetapi paket tertutup memiliki titik terluar 33 × 22 × 11 cm. Catat ukuran paket tertutup untuk perencanaan dimensi luar, lalu periksa aturan pembulatan layanan.",
+            "pitfall": "Jangan menekan paket lunak agar hasil pengukuran lebih kecil daripada keadaan saat paket diserahkan.",
+        },
+        "en": {
+            "title": "Measure an irregularly shaped parcel", "summary": "Use the outermost points to record length, width and height after the parcel is closed.",
+            "sections": [
+                ("Imagine a bounding box", "A soft or irregular parcel still needs three checkable outer dimensions. Imagine a rectangular box touching the parcel's extreme points along each axis. UPS describes this bounding-box approach. Note whether dimensions change when the parcel rests on another side or is compressed."),
+                ("Measure after final packing", "Fill and close the parcel as it will be handed over. Measure three perpendicular sides at their extreme points, then record units and complete actual weight. Include a handle, bulge or fold that extends beyond the main body. Do not use the unpacked item's dimensions."),
+                ("Check the selected service", "Keep raw measurements for your internal plan; rounding and shape acceptance follow the chosen carrier's rules. Do not apply one country's or service's terms to every shipment. If the shape changes easily, ask the carrier how it will measure the parcel before creating a label."),
+            ],
+            "example": "Illustration: an empty soft bag appears 30 × 20 × 8 cm, but the closed parcel reaches 33 × 22 × 11 cm at its extreme points. Record the closed parcel's dimensions for planning, then check service rounding rules.",
+            "pitfall": "Do not compress a soft parcel to obtain a measurement smaller than its handed-over shape.",
+        },
+    },
 ]
