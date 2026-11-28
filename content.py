@@ -64,4 +64,29 @@ GUIDES = [
             "pitfall": "Do not compress a soft parcel to obtain a measurement smaller than its handed-over shape.",
         },
     },
+    {
+        "slug": "bandingkan-dua-kotak", "sources": ["fedex", "ups"], "published": "2026-11-28",
+        "id": {
+            "title": "Membandingkan dua kotak untuk satu barang",
+            "summary": "Bandingkan kecocokan ruang dalam, volume luar, dan berat paket jadi secara terpisah sebelum memilih kotak.",
+            "sections": [
+                ("Saring dengan ukuran dalam", "Ukur barang dan tentukan ruang pelindung yang akan diuji pada setiap sisi. Tambahkan dua kali ruang tersebut pada setiap dimensi barang, lalu bandingkan hasilnya dengan ukuran dalam masing-masing kotak. Rotasi hanya boleh dicoba bila posisi barang memang dapat diubah. Kotak yang gagal uji ini tidak menjadi pilihan hanya karena ukuran luarnya kecil."),
+                ("Bandingkan ukuran luar paket tertutup", "Rakit kedua kandidat dengan bahan pelindung nyata. Tutup tanpa memaksa, lalu ukur tiga sisi luar dan timbang paket lengkap. Hitung volume luar dari tiga sisi tersebut. Ukuran katalog dan volume ruang dalam tidak dapat menggantikan pengukuran paket jadi; kotak yang lebih besar di satu sisi belum tentu memiliki volume luar lebih besar."),
+                ("Putuskan dengan aturan layanan", "Catat volume, sisi terpanjang, keliling, dan berat nyata untuk tiap kandidat. Jika layanan memakai berat dimensi, hitung dengan pembagi resmi yang berlaku untuk tujuan dan tanggal pengiriman. Periksa pula batas bentuk, pembulatan, tarif, serta kecukupan pelindung pada sumber layanan. Pilihan terbaik tidak bisa ditentukan hanya dari volume terkecil."),
+            ],
+            "example": "Barang 20 × 15 × 10 cm dengan rencana ruang 2 cm per sisi membutuhkan ruang dalam minimal 24 × 19 × 14 cm. Kotak A dengan ruang dalam 25 × 20 × 15 cm dan kotak B 27 × 21 × 16 cm sama-sama lolos uji geometris dalam orientasi itu. Jika paket jadi A berukuran luar 27 × 22 × 17 cm, volumenya 10.098 cm³; jika B 29 × 23 × 18 cm, volumenya 12.006 cm³. Ukur dan timbang sampel nyata sebelum memilih.",
+            "pitfall": "Jangan menyebut A pasti lebih murah atau lebih aman: tarif, berat, kekuatan kotak, dan perlindungan belum ditentukan oleh contoh volume.",
+        },
+        "en": {
+            "title": "Compare two boxes for one item",
+            "summary": "Compare internal fit, external volume and finished-parcel weight separately before choosing a box.",
+            "sections": [
+                ("Screen by internal size", "Measure the item and choose a protective clearance to test on every side. Add twice that clearance to each item dimension, then compare the result with each box's inner dimensions. Try rotation only when the item can safely change orientation. A box that fails this check is not suitable merely because its outside looks small."),
+                ("Compare closed-parcel dimensions", "Assemble both candidates with the actual cushioning. Close each without forcing it, then measure three outside sides and weigh the complete parcel. Multiply those sides for external volume. Catalogue dimensions and inner capacity cannot replace a measurement of the finished parcel; a box that is longer on one axis does not necessarily have greater external volume."),
+                ("Decide using the selected service", "Record volume, longest side, girth and actual weight for each candidate. If the service uses dimensional weight, calculate it with the official divisor applicable to that destination and shipping date. Check shape limits, rounding, price and adequate protection with the service's own guidance. The smallest volume alone does not settle the choice."),
+            ],
+            "example": "A 20 × 15 × 10 cm item with 2 cm planned clearance per side needs at least 24 × 19 × 14 cm inside. Box A has 25 × 20 × 15 cm of inner space and box B has 27 × 21 × 16 cm; both pass this geometric test in that orientation. If finished A measures 27 × 22 × 17 cm outside, its volume is 10,098 cm³; if B measures 29 × 23 × 18 cm, its volume is 12,006 cm³. Measure and weigh real samples before choosing.",
+            "pitfall": "Do not claim A is always cheaper or safer: price, weight, box strength and protection are not established by this volume example.",
+        },
+    },
 ]

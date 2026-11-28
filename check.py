@@ -39,7 +39,7 @@ def local_target(url: str) -> Path | None:
 
 
 def check() -> None:
-    assert len(GUIDES) == 10
+    assert len(GUIDES) == 11
     pages = sorted(OUT.rglob("*.html"))
     expected_pages = 12 + 2 * len(GUIDES)
     assert len(pages) == expected_pages + 1, f"expected {expected_pages} public pages plus 404, got {len(pages)}"
@@ -59,7 +59,7 @@ def check() -> None:
         schema = json.loads(match.group(1))
         assert schema["url"] == url and schema["inLanguage"] == lang
         assert schema["dateModified"] == "2026-11-28"
-        expected_published = "2026-11-28" if "ukur-paket-tidak-beraturan/" in rel else "2026-11-27" if "beberapa-barang-satu-kotak/" in rel else "2026-10-10"
+        expected_published = "2026-11-28" if any(slug in rel for slug in ("ukur-paket-tidak-beraturan/", "bandingkan-dua-kotak/")) else "2026-11-27" if "beberapa-barang-satu-kotak/" in rel else "2026-10-10"
         assert schema["datePublished"] == expected_published, file
         assert schema["@type"] != "Product", f"unsupported product claim: {file}"
         if "panduan/" in rel:
