@@ -75,7 +75,7 @@ def check() -> None:
         if any(section in rel for section in ("privasi/", "tentang/", "metode/")):
             assert "vijeron-ads.js" not in raw
         else:
-            assert "vijeron-ads.js" in raw
+            assert "vijeron-ads.js" not in raw
         assert raw.index("gtag('consent','default'") < raw.index("gtag('config'")
         for tag, attrs in page.tags:
             if tag not in ("a", "link", "script"):

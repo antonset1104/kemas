@@ -1,7 +1,7 @@
 """Generate the independent Kemas Terukur static site."""
 from __future__ import annotations
 
-ADS_LOADER = '<script defer src="https://vijeron.com/assets/vijeron-ads.js"></script>'
+ADS_LOADER = ''
 import html
 import json
 import shutil
